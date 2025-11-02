@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { auth } from "../_lib/auth";
+import Image from "next/image";
 
 export default async function Navigation() {
   const session = await auth();
@@ -16,12 +17,15 @@ export default async function Navigation() {
         <li className="hover:text-accent-400 transition-colors">
           {session?.user?.image ? (
             <Link href={"/account"} className="flex items-center gap-4">
-              <img
-                src={session.user.image}
-                alt={session.user.name || "user-avatar"}
-                className="rounded-full h-8"
-                referrerPolicy="no-referrer"
-              />
+              <div className="relative h-8 w-8 aspect-square">
+                <Image
+                  src={session.user.image}
+                  alt={session.user.name || "user-avatar"}
+                  className="rounded-full object-cover"
+                  referrerPolicy="no-referrer"
+                  fill
+                />
+              </div>
               <span>Guest Area</span>
             </Link>
           ) : (

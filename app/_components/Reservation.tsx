@@ -20,7 +20,11 @@ export default async function Reservation({ cabin }: { cabin: FullCabin }) {
         bookedDates={bookedDates}
       />
       {session?.user ? (
-        <ReservationForm cabin={cabin} user={session.user} />
+        <ReservationForm
+          cabin={cabin}
+          user={session.user}
+          bookedDates={bookedDates}
+        />
       ) : (
         <div className="grid col-span-2">
           <LoginMessage />

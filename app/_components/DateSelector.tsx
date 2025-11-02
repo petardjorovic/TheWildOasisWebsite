@@ -68,6 +68,7 @@ function DateSelector({ settings, cabin, bookedDates }: DateSelectorProps) {
         endMonth={new Date(new Date().getFullYear() + 5, new Date().getMonth())}
         captionLayout="dropdown"
         numberOfMonths={2}
+        excludeDisabled
       />
 
       <div className="flex items-center justify-between px-8 bg-accent-500 text-primary-800 h-[72px]">
